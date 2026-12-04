@@ -7,7 +7,7 @@ def show_final_graph(schedule, companies_data, plan_start_year, total_time):
     for i, company in enumerate(companies):
         start, end = schedule[company]
         money = companies_data[company][2]
-        color = plt.cm.Set1(i % 20)
+        color = plt.cm.tab20(i % 20)
         ax.barh(
             i,
             end - start,
