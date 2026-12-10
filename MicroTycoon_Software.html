@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MicroTycoon — Investment Allocation</title>
+<style>
+:root{--parchment-image:url('data:image/jpeg;base64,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');--ink:#373530;--border:#bfb5a7}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:24px;font:16px "Trebuchet MS","Segoe UI",Arial,sans-serif;color:var(--ink);background:linear-gradient(130deg,rgba(31,73,64,.55),rgba(15,53,58,.82)),var(--parchment-image) repeat}
+main{max-width:1100px;margin:auto;padding:28px 34px;background:linear-gradient(145deg,rgba(255,245,213,.22),rgba(255,255,255,.07)),var(--parchment-image) repeat;border:2px solid #8e8578;border-radius:10px;box-shadow:0 10px 28px #1d1b172e}
+.logo{font:700 25px Georgia,serif;margin-bottom:18px}
+h1{font:700 clamp(27px,3.3vw,39px) Georgia,serif;margin:0 0 18px}
+h2{font:700 24px Georgia,serif}
+hr{border:0;border-top:1px solid #bcb3a6;margin:20px 0}
+label{font-weight:700;display:block;margin-bottom:7px}
+input[type=number],input[type=text]{font:inherit;color:inherit;background:#fdfcf8;border:1px solid #aaa195;border-radius:5px;padding:9px 12px;max-width:100%}
+#budget{width:230px;font-size:20px}
+#breakouts{width:230px;min-height:42px;font:inherit;color:var(--ink);background:#fff;border:1px solid #aaa195;border-radius:5px;padding:9px 12px;cursor:pointer;max-width:100%}
+.time-field{min-width:185px}
+.years-stepper{display:flex;align-items:stretch;gap:6px}
+#totalTime{width:85px;min-height:42px;text-align:center;background:#fff;font-weight:700;padding:9px 7px;cursor:default;user-select:none}
+#yearsMinus,#yearsPlus{min-width:43px;min-height:42px;padding:0;background:#fdfbf7;font-size:23px;line-height:1;border-radius:5px;border:1px solid #aaa195}
+#yearsMinus:disabled,#yearsPlus:disabled{opacity:.45;cursor:not-allowed}
+#yearsMinus:not(:disabled):hover,#yearsPlus:not(:disabled):hover{background:#eae4d8}
+#totalTime:focus{outline:1px solid #817e77}
+#fluctuation{width:100%;min-width:0;background:#fff;padding-right:28px;appearance:textfield;-moz-appearance:textfield}
+#fluctuation::-webkit-outer-spin-button,#fluctuation::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.percent-input{position:relative;display:inline-flex;align-items:center;width:105px;max-width:100%}
+.percent-suffix{position:absolute;right:12px;pointer-events:none;font-weight:700;color:#5d554c}
+.controls{display:flex;gap:15px;flex-wrap:wrap;align-items:end;margin:22px 0}
+button{font:700 14px inherit;font-family:inherit;cursor:pointer;padding:11px 17px;border:1px solid #9e9485;border-radius:5px;background:#e9e4d9;color:#35322d}
+button.primary{background:#777064;color:white}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:hover:not(:disabled){filter:brightness(.95)}
+.note{padding:12px 15px;background:#f8f5eddd;border:1px solid #c9c0b3;border-radius:5px;font-size:14px;line-height:1.6}
+.scroll{overflow-x:auto;background:#faf8f2e6;border:1px solid var(--border);border-radius:6px;margin-top:20px}
+table{width:100%;border-collapse:collapse;min-width:740px;table-layout:auto}
+th{background:#e9e5dc;text-align:left;font-size:13px;padding:14px;border-bottom:1px solid var(--border)}
+td{padding:12px 14px;border-bottom:1px solid #ded7cc;vertical-align:middle}
+td:nth-child(4),th:nth-child(4),td:last-child,th:last-child{text-align:right}
+.company-link{border:2px solid #9c8565;background:#ead6a8;text-decoration:underline;text-underline-offset:3px;font-size:16px;font-weight:700;padding:8px 13px;text-align:left;border-radius:6px;box-shadow:0 2px 3px #0002}.company-link:hover{background:#dfc38a}.score-badge{display:inline-block;background:#ffffff;border:2px solid #9c8565;border-radius:6px;padding:8px 12px;min-width:88px;text-align:center;font-weight:700}.row-remove{background:#eee5dc;border:1px solid #a27e71;color:#773e33;padding:7px 11px;font-weight:700}.row-remove:hover{background:#e9cfc7}.company-cell{white-space:nowrap}.action-cell{text-align:right;white-space:nowrap}
+.score{font-weight:700}
+.money{font-size:18px;font-weight:700}
+.summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.tile{background:#f9f7f1df;border:1px solid #c8bfb2;padding:15px;border-radius:5px}
+.tile small{display:block;color:#666057;margin-bottom:5px}
+.tile strong{font-size:23px}
+.footer{display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap;margin-top:24px}
+#editor{display:none}
+.editor-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.factor-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.factor{background:#faf8f3dd;border:1px solid #bfb5a7;padding:14px;border-radius:6px}
+.factor .top{display:flex;justify-content:space-between;gap:8px}
+.factor output{font-weight:700}
+.factor p{color:#6e675e;font-size:12px;min-height:24px}
+input[type=range]{width:100%;accent-color:#777064}
+.ends{display:flex;justify-content:space-between;font-size:11px;color:#736d64}
+.score-box{background:#e9e5dce8;border:1px solid #bfb5a7;border-radius:6px;padding:16px;margin:18px 0;font-weight:700}
+.flex{background:#f9f7f1e6;border:1px solid #bfb5a7;border-radius:6px;padding:16px;margin:18px 0}
+
+.hidden{display:none!important}
+.modal-backdrop{display:none;position:fixed;inset:0;background:#191714aa;align-items:center;justify-content:center;padding:16px}
+.modal-backdrop.show{display:flex}
+.modal{background:#f1e4c9;border:2px solid #8e8578;padding:26px;border-radius:9px;max-width:440px;width:100%;box-shadow:0 20px 70px #0006}
+.modal p{font-size:18px;line-height:1.5}
+@media(max-width:650px){body{padding:8px}main{padding:20px 14px}.factor-grid{grid-template-columns:1fr}.summary{grid-template-columns:1fr}}
+
+/* Company detail view — parchment layout, as shown in the reference. */
+.brand-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px}
+.brand-lockup{display:flex;align-items:center;gap:10px}
+.brand-mark{width:36px;height:38px;border-radius:5px;background:#777167;color:white;display:grid;place-items:center;font:700 23px Georgia,serif}
+.brand-bar .logo{margin:0;font:700 24px Georgia,serif;line-height:1.05}
+.brand-subtitle{font:9px 'Trebuchet MS',Arial,sans-serif;letter-spacing:2px;margin-top:5px}
+.step-pill{display:none;align-items:center;gap:7px;border:1px solid #bfb5a7;border-radius:30px;background:#faf7f0bb;padding:7px 12px;font-size:10px;white-space:nowrap}
+.pill-dot{background:#777167;width:7px;height:7px;border-radius:50%}
+body.profile-open{padding:16px 18px;background:linear-gradient(145deg,rgba(244,224,186,.18),rgba(233,206,155,.15)),var(--parchment-image) repeat;color:#312b27}
+body.profile-open main{max-width:1100px;margin:0 auto;background:none;border:0;border-radius:0;padding:28px 34px;box-shadow:none}
+body.profile-open .step-pill{display:flex}
+body.profile-open .brand-bar{margin-bottom:20px}
+#editor{padding-bottom:20px}
+.profile-intro{text-align:center;margin:0 0 17px}
+.profile-eyebrow{font-size:9px;letter-spacing:3px;font-weight:700;margin-bottom:4px}
+.profile-intro h1{font:700 clamp(27px,3.1vw,37px) Georgia,serif;letter-spacing:-.5px;margin:0 0 4px}
+.profile-intro p{font:12px Georgia,serif;color:#725a3e;margin:0}
+.company-picker-bar{min-height:61px;border:1px solid #b5ac9e;border-radius:6px;background:#f9f6efc9;display:flex;align-items:center;justify-content:space-between;gap:15px;padding:11px 16px;margin-bottom:15px}
+.picker-left{display:flex;align-items:center;gap:13px;min-width:0}
+.building-icon{font-size:22px;line-height:1}
+.picker-control{border-left:1px solid #c4b8a7;padding-left:14px;display:flex;flex-direction:column;gap:2px}
+.picker-control label{font-size:8px;font-weight:700;letter-spacing:1.2px;color:#806f5b;margin:0}
+.picker-control select{font:700 14px Georgia,serif;min-width:166px;max-width:340px;width:min(42vw,250px);padding:5px 8px;background:#fcfaf5;color:#302b26;border:1px solid #a79d8f;border-radius:3px;cursor:pointer}
+.factors-pill{border:1px solid #c5b9a7;background:#eee9de90;border-radius:20px;padding:7px 11px;font-size:9px;white-space:nowrap}
+.profile-layout{display:grid;grid-template-columns:minmax(0,1fr) 229px;gap:16px;align-items:start}
+.factors-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:1px 0 8px}
+.factors-heading h2{font:700 17px Georgia,serif;margin:0}
+.factors-heading span{font:9px Georgia,serif;color:#655b50;white-space:nowrap}
+body.profile-open .factor-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+body.profile-open .factor{min-width:0;height:99px;background:#fcfaf6d9;border:1px solid #c6beb3;padding:10px 10px 9px;border-radius:6px;display:flex;flex-direction:column;justify-content:space-between}
+body.profile-open .factor .top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+body.profile-open .factor .top label{font:700 11px Georgia,serif;margin:0;line-height:1.2}
+body.profile-open .factor .factor-index{font:9px Georgia,serif;color:#886c4d;margin-right:4px}
+body.profile-open .factor output{background:#e9e4db;border:1px solid #c4baae;border-radius:3px;font:700 12px Georgia,serif;min-width:41px;text-align:center;padding:4px 5px}
+body.profile-open .factor p{font:9px Georgia,serif;color:#75665b;min-height:0;margin:3px 0 4px;line-height:1.3}
+body.profile-open .factor input[type=range]{width:100%;margin:0;height:15px;accent-color:#817e77;cursor:pointer}
+body.profile-open .factor .ends{font:9px Georgia,serif;color:#6b5641;line-height:1.2}
+.score-panel{border:1px solid #b5ac9f;border-radius:6px;background:#faf8f2de;padding:17px 14px 13px;min-height:360px;text-align:center}
+.score-panel-title{font:9px 'Trebuchet MS',Arial,sans-serif;letter-spacing:1.4px;font-weight:700;white-space:nowrap}
+.score-ring{height:116px;width:116px;border:1px solid #c4baab;background:#eeeae2;margin:16px auto 12px;border-radius:50%;padding:9px}
+.score-ring-inner{border:1px solid #c6bbac;border-radius:50%;height:100%;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fdfbf6}
+.score-ring strong{font:700 18px Georgia,serif}
+.score-ring span{font:8px Georgia,serif;margin-top:5px;letter-spacing:.3px}
+.strength-tag{display:inline-block;border:1px solid #c9bdae;border-radius:20px;background:#eee9e0;font:700 9px Georgia,serif;padding:6px 12px;max-width:100%;margin-bottom:12px}
+.formula-panel{border:1px solid #c5bcaf;border-radius:5px;background:#f0ebe2a3;padding:11px 8px}
+.formula-heading{font:700 9px 'Trebuchet MS',Arial,sans-serif;letter-spacing:1.3px;text-align:left;margin-bottom:10px}
+.formula-equation{font:700 11px Georgia,serif;margin-bottom:9px;white-space:nowrap}
+.formula-numbers{font:10px Georgia,serif;margin-bottom:5px}
+.formula-panel strong{font:700 11px Georgia,serif}
+.weighting-note{display:flex;gap:6px;text-align:left;font:9px/1.45 Georgia,serif;margin:10px 0 0;color:#302b25}
+.info-icon{font:14px Georgia,serif;line-height:1}
+.profile-extra{margin-top:18px;padding-top:15px;border-top:1px solid #bdb4a4}
+.extra-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.extra-head h2{font:700 17px Georgia,serif;margin:0 0 12px}
+.extra-head span{font-size:10px;color:#746757}
+.settings-grid{display:grid;grid-template-columns:1fr 1.6fr;gap:12px;background:#f9f7f0c9;padding:15px;border:1px solid #bfb5a7;border-radius:6px}
+.setting-field{min-width:0}.setting-field label{font-size:11px}.setting-field input[type=text],.setting-field select{width:100%;min-height:35px;background:#fdfbf7;border:1px solid #bdb1a1;border-radius:5px;padding:7px 8px;color:inherit;font:12px Georgia,serif}
+.setting-field input[type=range]{accent-color:#827a6f}.setting-field .ends{font-size:10px}
+.profile-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:16px}
+.profile-actions button{font-size:12px}
+@media(max-width:760px){.profile-layout{grid-template-columns:1fr}.score-panel{max-width:none;min-height:0}.score-panel-title{white-space:normal}.score-ring{width:126px;height:126px}.settings-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.factors-heading span{white-space:normal;text-align:right}}
+@media(max-width:530px){body.profile-open{padding:10px}body.profile-open main{padding:20px 14px}.brand-bar .logo{font-size:20px}.brand-subtitle{font-size:7px;letter-spacing:1.2px}.step-pill{font-size:8px;padding:6px}.profile-intro h1{font-size:28px}.company-picker-bar{padding:10px}.factors-pill{font-size:8px;padding:6px}.picker-control select{min-width:0;width:156px}.settings-grid{grid-template-columns:1fr}body.profile-open .factor-grid{grid-template-columns:1fr}.profile-actions{flex-wrap:wrap}.profile-actions button{flex:1}}
+
+</style></head>
+<body><main>
+<header class="brand-bar">
+  <div class="brand-lockup"><div class="brand-mark">M</div><div><div class="logo">MicroTycoon</div><div class="brand-subtitle">COMPANY INVESTMENT STRATEGY LAB</div></div></div>
+  <div class="step-pill"><span class="pill-dot"></span>Company Assessment - Step 01 of 02</div>
+</header>
+<section id="overview">
+<h1>Company Investment Allocation</h1>
+<hr>
+<div class="controls">
+<div><label for="budget">Total Money ($ million)</label><input id="budget" type="number" min="0" step=".01" value="100"></div>
+<div class="time-field">
+  <label for="totalTime">Total Time (Years)</label>
+  <div class="years-stepper" role="group" aria-label="Adjust total time in half-year steps">
+    <button id="yearsMinus" type="button" aria-label="Subtract 0.5 years" disabled>−</button>
+    <input id="totalTime" type="text" value="5" readonly aria-label="Total Time in Years; adjust using plus and minus buttons">
+    <button id="yearsPlus" type="button" aria-label="Add 0.5 years">+</button>
+  </div>
+</div>
+<div><label for="breakouts">Amount of Breakouts</label><select id="breakouts" aria-label="Amount of Breakouts (1 to 5)"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></div>
+<button id="add">+ Add Company</button>
+<span id="countText" aria-live="polite"></span>
+</div>
+<div class="note"><strong>Allocation formula:</strong> Money for a particular company = Total Money × (particular Company Stability ÷ Sum of all company S scores).<br>Each S score is between 0 and 100. Scores are calculated using the eight factors on each company's page.</div>
+<div class="scroll"><table><thead><tr><th>#</th><th>Company</th><th>Stability (S)</th><th>Money Allocated ($M)</th><th>Action</th></tr></thead><tbody id="rows"></tbody><tfoot><tr><th colspan="3">TOTAL</th><th id="totalCell"></th><th></th></tr></tfoot></table></div>
+<div class="summary">
+<div class="tile"><small>User's Total Budget</small><strong id="budgetDisplay"></strong></div>
+</div>
+<div class="footer"><span id="status" aria-live="polite"></span><button class="primary" id="start">START CALCULATION</button></div>
+<section id="results" hidden style="margin-top:24px"><h2>Optimized Investment Schedule</h2><p id="resultSummary"></p><img id="resultGraph" alt="Optimized investment timeline" style="width:100%;background:white;border-radius:6px"><p><a id="downloadGraph" download="MicroTycoon_Schedule.png">Download graph</a></p></section>
+</section>
+<section id="editor" aria-label="Company Stability Analyzer">
+  <div class="profile-intro">
+    <div class="profile-eyebrow">COMPANY STABILITY ASSESSMENT</div>
+    <h1 id="editorTitle">Company Stability Analyzer</h1>
+    <p>Adjust the eight company health factors to calculate the selected company's stability.</p>
+  </div>
+
+  <div class="company-picker-bar">
+    <div class="picker-left">
+      <span class="building-icon" aria-hidden="true">🏢</span>
+      <div class="picker-control">
+        <label for="companySelect">SELECTED COMPANY</label>
+        <select id="companySelect" aria-label="Select company"></select>
+      </div>
+    </div>
+    <span class="factors-pill">8 COMPANY FACTORS</span>
+  </div>
+
+  <div class="profile-layout">
+    <div class="factors-left">
+      <div class="factors-heading">
+        <h2>Adjust Stability Factors</h2>
+        <span>Each factor: 0 (worst) → 100 (best)</span>
+      </div>
+      <div class="factor-grid" id="factors"></div>
+    </div>
+
+    <aside class="score-panel" aria-label="Calculated company stability">
+      <div class="score-panel-title">CALCULATED COMPANY STABILITY</div>
+      <div class="score-ring" aria-live="polite"><div class="score-ring-inner"><strong id="scoreRound">86.8%</strong><span>STABILITY SCORE</span></div></div>
+      <div class="strength-tag" id="stabilityLabel">VERY STRONG</div>
+      <div class="formula-panel">
+        <div class="formula-heading">YOUR STABILITY FORMULA</div>
+        <div class="formula-equation">S = (Σ slider scores / 800) × 100</div>
+        <div class="formula-numbers" id="scoreMath">694 / 800 × 100</div>
+        <strong id="scoreValue">≈ 86.75%</strong>
+      </div>
+      <p class="weighting-note"><span class="info-icon">ⓘ</span><span><b>Equal weighting:</b> All eight factors contribute 12.5% each. A higher slider value always means better company health.</span></p>
+    </aside>
+  </div>
+
+  <div class="profile-extra">
+    <div class="extra-head"><h2>Additional Company Settings</h2><span>Keep your existing company details and expected return settings.</span></div>
+    <div class="settings-grid">
+      <div class="setting-field"><label for="companyName">Company Name</label><input id="companyName" type="text" maxlength="80"></div>
+      <div class="setting-field"><label for="fluctuation">Fluctuation — Expected Profit/Loss Magnitude</label><div class="percent-input"><input id="fluctuation" type="number" min="0" max="100" step="0.01" value="15" placeholder="0" aria-label="Expected profit or loss percentage"><span class="percent-suffix" aria-hidden="true">%</span></div></div>
+    </div>
+  </div>
+  <div class="profile-actions"><button id="back">← Back to Companies</button></div>
+</section>
+</main>
+<div class="modal-backdrop" id="modal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><h2 id="modalTitle">MicroTycoon</h2><p id="modalText">This is main Algorithm and still in work</p><button id="closeModal">OK</button></div></div>
+<script>
+(()=>{
+'use strict';
+const KEY='microecon_single_file_v1';
+const META_KEY='microtycoon_main_page_meta_v1';
+const TIME_DEFAULT_MIGRATION_KEY='microtycoon_time_default_5_v1';
+const names=['Microsoft','Apple','NVIDIA','Amazon','Visa','Johnson & Johnson','Toyota','Coca-Cola','Tesla'];
+const base=[94,90,73,85,92,96,88,86,70];
+const factors=[
+['Stock Performance','Share performance and price resilience'],
+['Revenue Growth','Sales growth and business momentum'],
+['Profitability','Earnings and operating margins'],
+['Debt Management','Ability to manage financial obligations'],
+['Market Demand','Demand for products and services'],
+['Cash Flow Strength','Cash generation and liquidity'],
+['Management Quality','Leadership and business execution'],
+['Future Outlook','Expected opportunities and challenges']
+];
+const $=id=>document.getElementById(id);
+const clamp=n=>Math.min(100,Math.max(0,Number(n)||0));
+const normalizeYears=value=>{const n=Number(value);return Number.isFinite(n)?Math.round(Math.min(15,Math.max(1,n))*2)/2:1;};
+const defaults=names.map((name,i)=>({name,factors:i===0?[94,94,94,94,94,100,94,30]:Array(8).fill(base[i]),f:15,direction:'profit'}));
+let companies=defaults,active=-1;
+let mainMeta={totalTime:'5',breakouts:1};
+try{const stored=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(stored)&&stored.length>=1&&stored.length<=15)companies=stored.map((c,i)=>({name:String(c.name||`Company ${i+1}`),factors:Array.from({length:8},(_,j)=>clamp(c.factors?.[j]??50)),f:clamp(c.f??15),direction:c.direction==='loss'?'loss':'profit'}));}catch{}
+try{const meta=JSON.parse(localStorage.getItem(META_KEY));if(meta&&typeof meta==='object'){mainMeta.totalTime=String(meta.totalTime==null || meta.totalTime==='' ? 5 : normalizeYears(meta.totalTime));mainMeta.breakouts=Math.min(5,Math.max(1,parseInt(meta.breakouts,10)||1));}}catch{}
+const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(companies))}catch{}};
+const persistMeta=()=>{try{localStorage.setItem(META_KEY,JSON.stringify(mainMeta))}catch{}};
+// Move the previous 1-year starter value to the new 5-year default once.
+// Preserve any other time value that the user already selected.
+try{if(localStorage.getItem(TIME_DEFAULT_MIGRATION_KEY)!=='1'){
+  if(Number(mainMeta.totalTime)===1)mainMeta.totalTime='5';
+  localStorage.setItem(TIME_DEFAULT_MIGRATION_KEY,'1');
+  persistMeta();
+}}catch{}
+const score=c=>c.factors.reduce((a,b)=>a+clamp(b),0)/8;
+const format=v=>v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+'M$';
+function render(){
+const budget=Math.max(0,Number($('budget').value)||0), cents=Math.round(budget*100);
+const scores=companies.map(score),sum=scores.reduce((a,b)=>a+b,0);
+let alloc=companies.map(()=>0);
+if(sum>0&&cents>0){
+const exact=scores.map(s=>s/sum*cents);alloc=exact.map(Math.floor);
+let left=cents-alloc.reduce((a,b)=>a+b,0);
+const order=exact.map((x,i)=>({i,r:x-Math.floor(x)})).sort((a,b)=>b.r-a.r||a.i-b.i);
+for(let i=0;i<left;i++)alloc[order[i].i]++;
+}
+const rows=$('rows');rows.replaceChildren();
+companies.forEach((c,i)=>{
+const tr=document.createElement('tr'),num=document.createElement('td'),name=document.createElement('td'),s=document.createElement('td'),money=document.createElement('td');
+num.textContent=i+1;name.className='company-cell';
+const link=document.createElement('button');link.className='company-link';link.textContent=c.name;link.title='Click to edit company stability';link.addEventListener('click',()=>openEditor(i));name.append(link);
+const badge=document.createElement('span');badge.className='score-badge';badge.textContent=score(c).toFixed(2)+'%';s.append(badge);
+money.className='money';money.textContent=format(alloc[i]/100);
+const action=document.createElement('td');action.className='action-cell';
+const remove=document.createElement('button');remove.className='row-remove';remove.textContent='Remove';remove.title='Remove '+c.name;remove.disabled=companies.length<=1;
+remove.addEventListener('click',()=>{if(companies.length<=1)return;if(confirm('Remove '+c.name+'?')){companies.splice(i,1);persist();render();}});
+action.append(remove);
+tr.append(num,name,s,money,action);rows.append(tr);
+});
+const total=alloc.reduce((a,b)=>a+b,0);
+$('totalCell').textContent=format(total/100);
+$('budgetDisplay').textContent=format(cents/100);
+$('countText').textContent=companies.length+' / 15 companies';
+$('add').disabled=companies.length>=15;
+$('status').textContent=sum===0?'All company stability scores are zero. No money can be allocated.':'';
+$('totalTime').value=mainMeta.totalTime;
+$('yearsMinus').disabled=Number(mainMeta.totalTime)<=1;
+$('yearsPlus').disabled=Number(mainMeta.totalTime)>=15;
+$('breakouts').value=mainMeta.breakouts;
+}
+function saveEditor(){
+if(active<0)return;
+const c=companies[active];
+c.name=$('companyName').value.trim()||`Company ${active+1}`;
+c.factors=factors.map((_,i)=>clamp($('factor'+i).value));
+c.f=clamp($('fluctuation').value);
+persist();
+}
+function updateEditor(){
+let total=0;
+factors.forEach((_,i)=>{const v=clamp($('factor'+i).value);$('value'+i).textContent=v;total+=v});
+const calculated=total/8;
+$('scoreRound').textContent=calculated.toFixed(1)+'%';
+$('scoreValue').textContent='≈ '+calculated.toFixed(2)+'%';
+$('scoreMath').textContent=total+' / 800 × 100';
+$('stabilityLabel').textContent=calculated>=85?'VERY STRONG':calculated>=70?'STRONG':calculated>=55?'MODERATE':calculated>=40?'WEAK':'VERY WEAK';
+}
+function openEditor(i){
+populateCompanySelect();
+active=i;const c=companies[i];$('companySelect').value=String(i);
+$('companyName').value=c.name;
+factors.forEach((_,j)=>{$('factor'+j).value=c.factors[j]});
+$('fluctuation').value=c.f;
+$('overview').classList.add('hidden');$('editor').style.display='block';document.body.classList.add('profile-open');updateEditor();window.scrollTo(0,0);
+}
+function back(save){
+if(save)saveEditor();
+active=-1;$('editor').style.display='none';$('overview').classList.remove('hidden');document.body.classList.remove('profile-open');render();window.scrollTo(0,0);
+}
+factors.forEach(([name,description],i)=>{
+const div=document.createElement('div');div.className='factor';
+div.innerHTML=`<div class="top"><label for="factor${i}"><span class="factor-index">${String(i+1).padStart(2,'0')}</span>${name}</label><output id="value${i}"></output></div><p>${description}</p><input type="range" min="0" max="100" id="factor${i}"><div class="ends"><span>0</span><span>100</span></div>`;
+$('factors').append(div);$('factor'+i).addEventListener('input',updateEditor);
+});
+$('fluctuation').addEventListener('input',updateEditor);
+function populateCompanySelect(){
+const select=$('companySelect');select.replaceChildren();
+companies.forEach((c,i)=>{const opt=document.createElement('option');opt.value=String(i);opt.textContent=c.name;select.append(opt)});
+}
+$('companySelect').addEventListener('change',e=>{
+if(active<0)return;
+const next=Number(e.target.value);
+if(next===active||!companies[next])return;
+saveEditor();populateCompanySelect();openEditor(next);
+});
+$('back').addEventListener('click',()=>back(true));
+$('budget').addEventListener('input',render);
+// Total Time is controlled exclusively by the +/- buttons in increments of 0.5 years.
+function adjustYears(delta){
+  const updated=normalizeYears(Number(mainMeta.totalTime)+delta);
+  mainMeta.totalTime=String(updated);
+  $('totalTime').value=mainMeta.totalTime;
+  $('yearsMinus').disabled=updated<=1;
+  $('yearsPlus').disabled=updated>=15;
+  persistMeta();
+}
+$('yearsMinus').addEventListener('click',()=>adjustYears(-0.5));
+$('yearsPlus').addEventListener('click',()=>adjustYears(0.5));
+$('breakouts').addEventListener('change',e=>{mainMeta.breakouts=Number(e.target.value);persistMeta();});
+$('add').addEventListener('click',()=>{
+if(companies.length>=15)return;
+const n=companies.length+1;companies.push({name:`Company ${n}`,factors:Array(8).fill(50),f:15,direction:'profit'});persist();render();openEditor(companies.length-1);
+});
+
+$('start').addEventListener('click',async()=>{
+  const button=$('start');
+  $('results').hidden=true;
+  try {
+    const names=companies.map(c=>c.name.trim());
+    if(new Set(names).size!==names.length) throw new Error('Company names must be unique.');
+    const budget=Number($('budget').value);
+    if(!Number.isFinite(budget)||budget<=0) throw new Error('Enter a positive budget.');
+    const cents=Math.round(budget*100),scores=companies.map(score),sum=scores.reduce((a,b)=>a+b,0);
+    if(sum<=0) throw new Error('At least one company must have positive stability.');
+    const exact=scores.map(s=>s/sum*cents),alloc=exact.map(Math.floor);
+    const left=cents-alloc.reduce((a,b)=>a+b,0);
+    const order=exact.map((x,i)=>({i,r:x-Math.floor(x)})).sort((a,b)=>b.r-a.r||a.i-b.i);
+    for(let i=0;i<left;i++)alloc[order[i].i]++;
+    const payload={Total_Time:Number(mainMeta.totalTime),Total_Breakout:Number(mainMeta.breakouts),Total_Money:cents/100,Companies_Data:Object.fromEntries(companies.map((c,i)=>[names[i],[c.f,scores[i],alloc[i]/100]]))};
+    button.disabled=true;button.textContent='CALCULATING…';$('status').textContent='Searching valid investment schedules…';
+    if(location.protocol==='file:') throw new Error('Run python main.py to connect the HTML to Python.');
+    const response=await fetch('/calculate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+    const result=await response.json();
+    if(!response.ok)throw new Error(result.error||'Calculation failed.');
+    $('resultSummary').textContent=`Best f-value: ${result.f_value.toFixed(2)}/100 | Maximum active companies: ${result.max_companies_at_once} | Start year: ${result.plan_start_year}`;
+    const src='data:image/png;base64,'+result.graph;
+    $('resultGraph').src=src;$('downloadGraph').href=src;
+    $('results').hidden=false;$('status').textContent='Calculation complete.';$('results').scrollIntoView({behavior:'smooth'});
+  }catch(error){$('status').textContent=error.message; $('modalText').textContent=error.message;$('modal').classList.add('show');}
+  finally{button.disabled=false;button.textContent='START CALCULATION';}
+});
+$('closeModal').addEventListener('click',()=>{$('modal').classList.remove('show')});
+$('modal').addEventListener('click',e=>{if(e.target===$('modal'))$('modal').classList.remove('show')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('modal').classList.remove('show')});
+render();
+})();
+</script>
+</body></html>
